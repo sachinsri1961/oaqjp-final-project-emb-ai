@@ -1,4 +1,4 @@
-"""Flask application for emotion detection."""
+"""Flask web application for detecting emotions in user-provided text."""
 
 from flask import Flask, render_template, request
 from EmotionDetection import emotion_detector
@@ -8,8 +8,7 @@ app = Flask("Emotion Detection")
 
 @app.route("/emotionDetector")
 def emotion_detector_route():
-    """Detect emotions in the text submitted by the user."""
-
+    """Analyze user input and return the detected emotion scores."""
     text_to_analyze = request.args.get("textToAnalyze", "")
 
     response = emotion_detector(text_to_analyze)
@@ -25,7 +24,7 @@ def emotion_detector_route():
         return "Invalid text! Please try again!"
 
     return (
-        f"For the given statement, the system response is "
+        "For the given statement, the system response is "
         f"'anger': {anger}, "
         f"'disgust': {disgust}, "
         f"'fear': {fear}, "
@@ -37,9 +36,10 @@ def emotion_detector_route():
 
 @app.route("/")
 def render_index_page():
-    """Render the main HTML page."""
+    """Render the main HTML page of the application."""
     return render_template("index.html")
 
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+    
